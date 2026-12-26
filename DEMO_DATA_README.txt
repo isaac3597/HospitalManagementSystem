@@ -1,4 +1,4 @@
-MEDICARE HMS - DEMONSTRATION DATA
+Lifeline MEDICAL CENTRE - DEMONSTRATION DATA
 =================================
 
 The database/demo_data.sql file adds fictional sample records for:
@@ -24,13 +24,13 @@ HOW TO IMPORT USING XAMPP
 
 DEMO STAFF LOGIN
 All the following accounts use the password: Demo@123
-- grace.wanjiku@medicare.test (Doctor)
-- brian.kiptoo@medicare.test (Doctor)
-- mercy.naliaka@medicare.test (Nurse)
-- peter.mwangi@medicare.test (Receptionist)
-- lydia.achieng@medicare.test (Accountant)
+- grace.wanjiku@Lifeline.test (Doctor)
+- brian.kiptoo@Lifeline.test (Doctor)
+- mercy.naliaka@Lifeline.test (Nurse)
+- peter.mwangi@Lifeline.test (Receptionist)
+- lydia.achieng@Lifeline.test (Accountant)
 
-The administrator account created by install.php remains unchanged.
+The installer creates the administrator account admin@Lifeline.test with password Admin@123. Change this password immediately after first login.
 
 IMPORTANT
 All names, contact details, clinical examples, invoices, payments and expenses

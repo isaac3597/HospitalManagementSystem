@@ -1,4 +1,4 @@
--- MediCare HMS demonstration data
+-- Lifeline Medical Centre demonstration data
 -- All names, contacts, records and transactions below are fictional.
 -- Safe to import more than once: records are checked by email, patient number,
 -- invoice number, or reference number before insertion.
@@ -6,20 +6,20 @@ USE hospital_management;
 
 -- Demo staff login accounts. Shared demo password: Demo@123
 INSERT INTO users(full_name,email,password,role,active)
-SELECT 'Dr. Grace Wanjiku','grace.wanjiku@medicare.test','$2y$12$H52iJf21noDQjV1pmAkEUuve.WH.paoQRArSdJcGw4R2NiDGCJ/ni','Doctor',1
-WHERE NOT EXISTS (SELECT 1 FROM users WHERE email='grace.wanjiku@medicare.test');
+SELECT 'Dr. Grace Wanjiku','grace.wanjiku@Lifeline.test','$2y$12$H52iJf21noDQjV1pmAkEUuve.WH.paoQRArSdJcGw4R2NiDGCJ/ni','Doctor',1
+WHERE NOT EXISTS (SELECT 1 FROM users WHERE email='grace.wanjiku@Lifeline.test');
 INSERT INTO users(full_name,email,password,role,active)
-SELECT 'Dr. Brian Kiptoo','brian.kiptoo@medicare.test','$2y$12$H52iJf21noDQjV1pmAkEUuve.WH.paoQRArSdJcGw4R2NiDGCJ/ni','Doctor',1
-WHERE NOT EXISTS (SELECT 1 FROM users WHERE email='brian.kiptoo@medicare.test');
+SELECT 'Dr. Brian Kiptoo','brian.kiptoo@Lifeline.test','$2y$12$H52iJf21noDQjV1pmAkEUuve.WH.paoQRArSdJcGw4R2NiDGCJ/ni','Doctor',1
+WHERE NOT EXISTS (SELECT 1 FROM users WHERE email='brian.kiptoo@Lifeline.test');
 INSERT INTO users(full_name,email,password,role,active)
-SELECT 'Mercy Naliaka','mercy.naliaka@medicare.test','$2y$12$H52iJf21noDQjV1pmAkEUuve.WH.paoQRArSdJcGw4R2NiDGCJ/ni','Nurse',1
-WHERE NOT EXISTS (SELECT 1 FROM users WHERE email='mercy.naliaka@medicare.test');
+SELECT 'Mercy Naliaka','mercy.naliaka@Lifeline.test','$2y$12$H52iJf21noDQjV1pmAkEUuve.WH.paoQRArSdJcGw4R2NiDGCJ/ni','Nurse',1
+WHERE NOT EXISTS (SELECT 1 FROM users WHERE email='mercy.naliaka@Lifeline.test');
 INSERT INTO users(full_name,email,password,role,active)
-SELECT 'Peter Mwangi','peter.mwangi@medicare.test','$2y$12$H52iJf21noDQjV1pmAkEUuve.WH.paoQRArSdJcGw4R2NiDGCJ/ni','Receptionist',1
-WHERE NOT EXISTS (SELECT 1 FROM users WHERE email='peter.mwangi@medicare.test');
+SELECT 'Peter Mwangi','peter.mwangi@Lifeline.test','$2y$12$H52iJf21noDQjV1pmAkEUuve.WH.paoQRArSdJcGw4R2NiDGCJ/ni','Receptionist',1
+WHERE NOT EXISTS (SELECT 1 FROM users WHERE email='peter.mwangi@Lifeline.test');
 INSERT INTO users(full_name,email,password,role,active)
-SELECT 'Lydia Achieng','lydia.achieng@medicare.test','$2y$12$H52iJf21noDQjV1pmAkEUuve.WH.paoQRArSdJcGw4R2NiDGCJ/ni','Accountant',1
-WHERE NOT EXISTS (SELECT 1 FROM users WHERE email='lydia.achieng@medicare.test');
+SELECT 'Lydia Achieng','lydia.achieng@Lifeline.test','$2y$12$H52iJf21noDQjV1pmAkEUuve.WH.paoQRArSdJcGw4R2NiDGCJ/ni','Accountant',1
+WHERE NOT EXISTS (SELECT 1 FROM users WHERE email='lydia.achieng@Lifeline.test');
 
 -- Ensure departments exist.
 INSERT IGNORE INTO departments(name,description) VALUES
@@ -29,19 +29,19 @@ INSERT IGNORE INTO departments(name,description) VALUES
 
 -- Doctors
 INSERT INTO doctors(user_id,full_name,specialization,phone,email,department_id)
-SELECT u.id,'Dr. Grace Wanjiku','General Physician','0700 100 201','grace.doctor@medicare.test',d.id
+SELECT u.id,'Dr. Grace Wanjiku','General Physician','0700 100 201','grace.doctor@Lifeline.test',d.id
 FROM users u JOIN departments d ON d.name='General Medicine'
-WHERE u.email='grace.wanjiku@medicare.test' AND NOT EXISTS(SELECT 1 FROM doctors WHERE email='grace.doctor@medicare.test');
+WHERE u.email='grace.wanjiku@Lifeline.test' AND NOT EXISTS(SELECT 1 FROM doctors WHERE email='grace.doctor@Lifeline.test');
 INSERT INTO doctors(user_id,full_name,specialization,phone,email,department_id)
-SELECT u.id,'Dr. Brian Kiptoo','Paediatrician','0700 100 202','brian.doctor@medicare.test',d.id
+SELECT u.id,'Dr. Brian Kiptoo','Paediatrician','0700 100 202','brian.doctor@Lifeline.test',d.id
 FROM users u JOIN departments d ON d.name='Paediatrics'
-WHERE u.email='brian.kiptoo@medicare.test' AND NOT EXISTS(SELECT 1 FROM doctors WHERE email='brian.doctor@medicare.test');
+WHERE u.email='brian.kiptoo@Lifeline.test' AND NOT EXISTS(SELECT 1 FROM doctors WHERE email='brian.doctor@Lifeline.test');
 INSERT INTO doctors(full_name,specialization,phone,email,department_id)
-SELECT 'Dr. Faith Mutua','Obstetrician and Gynaecologist','0700 100 203','faith.mutua@medicare.test',d.id
-FROM departments d WHERE d.name='Maternity' AND NOT EXISTS(SELECT 1 FROM doctors WHERE email='faith.mutua@medicare.test');
+SELECT 'Dr. Faith Mutua','Obstetrician and Gynaecologist','0700 100 203','faith.mutua@Lifeline.test',d.id
+FROM departments d WHERE d.name='Maternity' AND NOT EXISTS(SELECT 1 FROM doctors WHERE email='faith.mutua@Lifeline.test');
 INSERT INTO doctors(full_name,specialization,phone,email,department_id)
-SELECT 'Dr. Daniel Otieno','Dental Surgeon','0700 100 204','daniel.otieno@medicare.test',d.id
-FROM departments d WHERE d.name='Dental' AND NOT EXISTS(SELECT 1 FROM doctors WHERE email='daniel.otieno@medicare.test');
+SELECT 'Dr. Daniel Otieno','Dental Surgeon','0700 100 204','daniel.otieno@Lifeline.test',d.id
+FROM departments d WHERE d.name='Dental' AND NOT EXISTS(SELECT 1 FROM doctors WHERE email='daniel.otieno@Lifeline.test');
 
 -- Patients
 INSERT INTO patients(patient_no,full_name,gender,dob,phone,email,address,next_of_kin,next_of_kin_phone,blood_group)
@@ -72,43 +72,43 @@ WHERE NOT EXISTS(SELECT 1 FROM patients WHERE patient_no='DEMO-0008');
 -- Appointments spread around today so the dashboard has current and historical activity.
 INSERT INTO appointments(patient_id,doctor_id,appointment_date,reason,status)
 SELECT p.id,d.id,DATE_ADD(NOW(),INTERVAL 2 HOUR),'General medical review','Scheduled'
-FROM patients p JOIN doctors d ON d.email='grace.doctor@medicare.test'
+FROM patients p JOIN doctors d ON d.email='grace.doctor@Lifeline.test'
 WHERE p.patient_no='DEMO-0001' AND NOT EXISTS(SELECT 1 FROM appointments a WHERE a.patient_id=p.id AND a.reason='General medical review');
 INSERT INTO appointments(patient_id,doctor_id,appointment_date,reason,status)
 SELECT p.id,d.id,DATE_SUB(NOW(),INTERVAL 1 DAY),'Child wellness review','Completed'
-FROM patients p JOIN doctors d ON d.email='brian.doctor@medicare.test'
+FROM patients p JOIN doctors d ON d.email='brian.doctor@Lifeline.test'
 WHERE p.patient_no='DEMO-0003' AND NOT EXISTS(SELECT 1 FROM appointments a WHERE a.patient_id=p.id AND a.reason='Child wellness review');
 INSERT INTO appointments(patient_id,doctor_id,appointment_date,reason,status)
 SELECT p.id,d.id,DATE_ADD(NOW(),INTERVAL 1 DAY),'Antenatal follow-up','Scheduled'
-FROM patients p JOIN doctors d ON d.email='faith.mutua@medicare.test'
+FROM patients p JOIN doctors d ON d.email='faith.mutua@Lifeline.test'
 WHERE p.patient_no='DEMO-0004' AND NOT EXISTS(SELECT 1 FROM appointments a WHERE a.patient_id=p.id AND a.reason='Antenatal follow-up');
 INSERT INTO appointments(patient_id,doctor_id,appointment_date,reason,status)
 SELECT p.id,d.id,DATE_SUB(NOW(),INTERVAL 3 DAY),'Dental check-up','Completed'
-FROM patients p JOIN doctors d ON d.email='daniel.otieno@medicare.test'
+FROM patients p JOIN doctors d ON d.email='daniel.otieno@Lifeline.test'
 WHERE p.patient_no='DEMO-0002' AND NOT EXISTS(SELECT 1 FROM appointments a WHERE a.patient_id=p.id AND a.reason='Dental check-up');
 INSERT INTO appointments(patient_id,doctor_id,appointment_date,reason,status)
 SELECT p.id,d.id,DATE_ADD(NOW(),INTERVAL 3 DAY),'Blood pressure review','Scheduled'
-FROM patients p JOIN doctors d ON d.email='grace.doctor@medicare.test'
+FROM patients p JOIN doctors d ON d.email='grace.doctor@Lifeline.test'
 WHERE p.patient_no='DEMO-0008' AND NOT EXISTS(SELECT 1 FROM appointments a WHERE a.patient_id=p.id AND a.reason='Blood pressure review');
 
 -- Sample consultation records (fictional training examples only).
 INSERT INTO encounters(patient_id,doctor_id,visit_date,chief_complaint,diagnosis,treatment,notes)
 SELECT p.id,d.id,DATE_SUB(NOW(),INTERVAL 1 DAY),'Mild headache','Example record: tension-type headache','Rest and routine follow-up','Demonstration data only; not a real clinical record.'
-FROM patients p JOIN doctors d ON d.email='grace.doctor@medicare.test'
+FROM patients p JOIN doctors d ON d.email='grace.doctor@Lifeline.test'
 WHERE p.patient_no='DEMO-0001' AND NOT EXISTS(SELECT 1 FROM encounters e WHERE e.patient_id=p.id AND e.chief_complaint='Mild headache');
 INSERT INTO encounters(patient_id,doctor_id,visit_date,chief_complaint,diagnosis,treatment,notes)
 SELECT p.id,d.id,DATE_SUB(NOW(),INTERVAL 3 DAY),'Routine child wellness visit','Example record: routine wellness assessment','Routine advice and scheduled review','Demonstration data only; not a real clinical record.'
-FROM patients p JOIN doctors d ON d.email='brian.doctor@medicare.test'
+FROM patients p JOIN doctors d ON d.email='brian.doctor@Lifeline.test'
 WHERE p.patient_no='DEMO-0003' AND NOT EXISTS(SELECT 1 FROM encounters e WHERE e.patient_id=p.id AND e.chief_complaint='Routine child wellness visit');
 
 -- Prescriptions are illustrative examples and must not be used for patient treatment.
 INSERT INTO prescriptions(patient_id,doctor_id,medicine,dosage,frequency,duration,instructions)
 SELECT p.id,d.id,'Paracetamol (demo only)','As directed by clinician','As prescribed','Example only','Training record; not a valid prescription.'
-FROM patients p JOIN doctors d ON d.email='grace.doctor@medicare.test'
+FROM patients p JOIN doctors d ON d.email='grace.doctor@Lifeline.test'
 WHERE p.patient_no='DEMO-0001' AND NOT EXISTS(SELECT 1 FROM prescriptions x WHERE x.patient_id=p.id AND x.medicine='Paracetamol (demo only)');
 INSERT INTO prescriptions(patient_id,doctor_id,medicine,dosage,frequency,duration,instructions)
 SELECT p.id,d.id,'Vitamin supplement (demo only)','As directed by clinician','As prescribed','Example only','Training record; not a valid prescription.'
-FROM patients p JOIN doctors d ON d.email='brian.doctor@medicare.test'
+FROM patients p JOIN doctors d ON d.email='brian.doctor@Lifeline.test'
 WHERE p.patient_no='DEMO-0003' AND NOT EXISTS(SELECT 1 FROM prescriptions x WHERE x.patient_id=p.id AND x.medicine='Vitamin supplement (demo only)');
 
 -- Invoices with a mix of fully paid, part-paid and unpaid balances.
@@ -162,5 +162,5 @@ SELECT 'Rent','Demo facility rent allocation',30000.00,DATE_SUB(CURDATE(),INTERV
 -- Demo activity log entry.
 INSERT INTO audit_logs(user_id,action,details)
 SELECT id,'Demo data loaded','Fictional demonstration records were added to the system.'
-FROM users WHERE email='peter.mwangi@medicare.test'
+FROM users WHERE email='peter.mwangi@Lifeline.test'
 AND NOT EXISTS(SELECT 1 FROM audit_logs WHERE action='Demo data loaded' AND details='Fictional demonstration records were added to the system.');
